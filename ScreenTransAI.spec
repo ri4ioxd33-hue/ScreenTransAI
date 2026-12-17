@@ -1,13 +1,14 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""
+r"""
 PyInstaller single-file (--onefile) spec for ScreenTrans AI (dist\ScreenTransAI.exe).
 Bundles PySide6, RapidOCR + ONNX Runtime, pypdfium2, mss, Pillow, requests, certifi,
-and assets/icon.ico while excluding heavy unused libraries (torch, easyocr, scipy, etc.).
+and assets/icon.ico (when present) while excluding heavy unused libraries (torch, easyocr, scipy, etc.).
 
 Build command:
     pyinstaller --clean --noconfirm ScreenTransAI.spec
 """
 
+import os
 from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_submodules
 
 block_cipher = None
@@ -43,8 +44,11 @@ hidden_imports = (
     + pdfium_hidden
 )
 
+icon_path = os.path.join("assets", "icon.ico")
+has_icon = os.path.exists(icon_path)
+
 datas = (
-    [("assets/icon.ico", "assets")]
+    ([(icon_path, "assets")] if has_icon else [])
     + rapid_datas
     + onnx_datas
     + pdfium_datas
@@ -111,5 +115,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon="assets/icon.ico",
+    icon=icon_path if has_icon else None,
 )
