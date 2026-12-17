@@ -1,0 +1,4 @@
+# Optional add-ons (NOT required for the standalone .exe or Zero-API-Key Mode):
+# Install only if you want 100% offline Argos Translate or system Tesseract OCR.
+argostranslate>=1.9.6
+pytesseract>=0.3.10

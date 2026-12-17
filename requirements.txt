@@ -1,0 +1,10 @@
+# Core dependencies for a lean, reliable single-file Windows .exe (no torch/easyocr)
+PySide6>=6.7.0
+mss>=9.0.1
+Pillow>=10.3.0
+numpy>=1.26.0
+requests>=2.32.0
+certifi>=2024.7.4
+rapidocr-onnxruntime>=1.3.24
+pypdfium2>=4.30.0
+pyinstaller>=6.6.0
